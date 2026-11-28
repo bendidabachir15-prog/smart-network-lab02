@@ -161,3 +161,15 @@ body {
 .avatar { display: grid; place-items: center; border-radius: 999px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #4f46e5, #06b6d4); }
 .tbl-row:hover { background: rgba(255,255,255,.04); }
 @media print { .topbar { display: none !important; } }
+
+/* Bouton WhatsApp flottant */
+.wa-float { position: fixed; z-index: 45; right: 20px; bottom: 20px; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(145deg, #25d366, #128c7e); box-shadow: 0 0 0 0 rgba(37,211,102,.55), 0 0 22px 4px rgba(37,211,102,.55), 0 8px 24px rgba(0,0,0,.5);
+  animation: wa-glow 2.2s ease-out infinite; transition: transform .2s; }
+.wa-float:hover { transform: scale(1.1); }
+@keyframes wa-glow { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.6), 0 0 22px 4px rgba(37,211,102,.55), 0 8px 24px rgba(0,0,0,.5); }
+  70% { box-shadow: 0 0 0 22px rgba(37,211,102,0), 0 0 30px 8px rgba(37,211,102,.7), 0 8px 24px rgba(0,0,0,.5); }
+  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0), 0 0 22px 4px rgba(37,211,102,.55), 0 8px 24px rgba(0,0,0,.5); } }
+@media (max-width: 1023px) { .wa-float { bottom: calc(82px + env(safe-area-inset-bottom)); right: 16px; width: 54px; height: 54px; } }
+@media (prefers-reduced-motion: reduce) { .wa-float { animation: none; } }
+@media print { .wa-float { display: none !important; } }

@@ -215,9 +215,17 @@ function Shell({ path, children }: { path: string; children: ReactNode }) {
       )}
 
       {palette && <Palette onClose={() => setPalette(false)} />}
+
+      {/* Bouton WhatsApp flottant (fixe, lumineux) */}
+      <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="wa-float no-print" aria-label="WhatsApp" title="WhatsApp" data-testid="whatsapp">
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.4 4 15.03c0 2.12.55 4.19 1.6 6.02L4 29l8.14-1.56a12 12 0 0 0 5.9 1.5C24.68 28.94 30 23.64 30 17 30 10.4 24.7 3 16.04 3Zm0 22.9c-1.8 0-3.55-.48-5.08-1.4l-.36-.22-4.83.93.95-4.7-.24-.38a9.9 9.9 0 0 1-1.52-5.3c0-5.5 4.5-9.97 10.04-9.97 5.5 0 9.96 4.47 9.96 9.97 0 5.5-4.46 9.07-8.92 11.07Zm5.46-7.45c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+      </a>
     </div>
   );
 }
+
+const WA_NUMBER = '213554057634'; // 0554057634 (Algérie)
+const WA_LINK = `https://wa.me/${WA_NUMBER}`;
 
 function LangSwitch({ lang, setLang, compact }: { lang: 'fr' | 'ar'; setLang: (l: 'fr' | 'ar') => void; compact?: boolean }) {
   return (
